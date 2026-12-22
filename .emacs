@@ -104,7 +104,7 @@
 (require 'package)
 (package-initialize)
 
-; fetch the list of packages available 
+; fetch the list of packages available
 (unless package-archive-contents
   (package-refresh-contents))
 
@@ -164,7 +164,7 @@
 ;;
 ;;***************************************
 
-;; ;; Load Key Chord 
+;; ;; Load Key Chord
 ;; (require 'key-chord)
 ;; (key-chord-mode 1)
 
@@ -173,6 +173,9 @@
 
 (require 'ido)
 (require 'xref)
+
+;; Clean up whitespace
+(add-hook 'before-save-hook 'delete-trailing-whitespace)
 
 ;;-------------------------------------------------------------------------------------------------------------
 ;;
@@ -457,13 +460,13 @@
 (setq shift-select-mode nil)
 (setq enable-local-variables nil)
 
-(when casey-win32 
+(when casey-win32
   (setq casey-makescript "build.bat")
   (setq casey-font "outline-Liberation Mono")
   )
 
-(when casey-aquamacs 
-  (cua-mode 0) 
+(when casey-aquamacs
+  (cua-mode 0)
   (osx-key-mode 0)
   (tabbar-mode 0)
   (setq mac-command-modifier 'meta)
@@ -835,31 +838,31 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-c-number-highlighting-hook ()
   (font-lock-add-keywords nil
                           '(
-                            
+
                             ;; Valid hex number (will highlight invalid suffix though)
                             ("\\b0x[[:xdigit:]]+[uUlL]*\\b" . font-lock-constant-face)
-                            
+
                             ;; Invalid hex number
                             ("\\b0x\\(\\w\\|\\.\\)+\\b" . font-lock-warning-face)
-                            
+
                             ;; Valid floating point number.
                             ("\\(\\b[0-9]+\\|\\)\\(\\.\\)\\([0-9]+\\(e[-]?[0-9]+\\)?\\([lL]?\\|[dD]?[fF]?\\)\\)\\b" (1 font-lock-constant-face) (3 font-lock-constant-face))
-                            
+
                             ;; ;; Invalid floating point number.  Must be before valid decimal.
                             ;; ("\\b[0-9].*?\\..+?\\b" . font-lock-warning-face)
-                            
+
                             ;; Valid decimal number.  Must be before octal regexes otherwise 0 and 0l
                             ;; will be highlighted as errors.  Will highlight invalid suffix though.
                             ("\\b\\(\\(0\\|[1-9][0-9]*\\)[uUlL]*\\)\\b" 1 font-lock-constant-face)
-                            
+
                             ;; Valid octal number
                             ("\\b0[0-7]+[uUlL]*\\b" . font-lock-constant-face)
-                            
+
                             ;; Floating point number with no digits after the period.  This must be
                             ;; after the invalid numbers, otherwise it will "steal" some invalid
                             ;; numbers and highlight them as valid.
                             ("\\b\\([0-9]+\\)\\." (1 font-lock-constant-face))
-                            
+
                             ;; Invalid number.  Must be last so it only highlights anything not
                             ;; matched above.
                             ("\\b[0-9]\\(\\w\\|\\.\\)+?\\b" . font-lock-warning-face)
@@ -900,7 +903,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun casey-dark-theme ()
   "Handmade Hero Theme"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "burlywood3")
@@ -919,11 +922,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-background-insert "#974325")
   (setq earl-color-cursor-insert "#FF0002")
   (setq earl-color-custom01 "#466B6B")
-  
+
   ;; Line highlighting and selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-region)
-  
+
   ;; Matching parentheses highlighting
   ;; (set-face-background 'show-paren-match (face-background 'default)) ;; 'default, 'region, 'highlight
   (set-face-background 'show-paren-match earl-color-background)
@@ -931,14 +934,14 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-keyword)
   (set-face-foreground 'show-paren-mismatch earl-color-emphasized)
-  
+
   ;;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-keyword)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-string)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;;; isearch
   (set-face-background 'isearch earl-color-string)
   (set-face-foreground 'isearch earl-color-emphasized)
@@ -946,7 +949,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'lazy-highlight earl-color-emphasized)
   ;; (custom-set-faces '(isearch-fail ((((class color)) (:background "#8B0000")))))
   ;; (setq lazy-highlight-cleanup nil)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -965,7 +968,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-background 'fringe earl-color-background)
   (set-cursor-color earl-color-cursor)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -975,7 +978,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun casey-dark-theme-colorful ()
   "Colorful Handmade Hero Theme"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "burlywood3")
@@ -995,11 +998,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-background-insert "#974325")
   (setq earl-color-cursor-insert "#FF0002")
   (setq earl-color-custom01 "#466B6B")
-  
+
   ;; Line highlighting and selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-region)
-  
+
   ;; Matching parentheses highlighting
   ;; (set-face-background 'show-paren-match (face-background 'default)) ;; 'default, 'region, 'highlight
   (set-face-background 'show-paren-match earl-color-background)
@@ -1007,14 +1010,14 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-keyword)
   (set-face-foreground 'show-paren-mismatch earl-color-emphasized)
-  
+
   ;;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-keyword)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-string)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;;; isearch
   (set-face-background 'isearch earl-color-string)
   (set-face-foreground 'isearch earl-color-emphasized)
@@ -1022,7 +1025,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'lazy-highlight earl-color-emphasized)
   ;; (custom-set-faces '(isearch-fail ((((class color)) (:background "#8B0000")))))
   ;; (setq lazy-highlight-cleanup nil)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1041,7 +1044,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-background 'fringe earl-color-background)
   (set-cursor-color earl-color-cursor)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1051,7 +1054,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-gray-theme ()
   "Gray theme"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "#000000") ; earl-color-sol-base03, "#000000"
@@ -1060,7 +1063,7 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-keyword earl-color-text)
   (setq earl-color-background earl-color-light-background)
   (setq earl-color-cursor "#000000") ; earl-color-sol-blue
-  (setq earl-color-hl-line earl-color-sol-base3) ; earl-color-sol-base3, "#ffffff" 
+  (setq earl-color-hl-line earl-color-sol-base3) ; earl-color-sol-base3, "#ffffff"
   (setq earl-color-emphasized earl-color-text)
   (setq earl-color-todo earl-color-sol-red)
   (setq earl-color-study earl-color-sol-yellow)
@@ -1070,11 +1073,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-background-insert "#974325")
   (setq earl-color-cursor-insert "#FF0002")
   (setq earl-color-custom01 "#466B6B")
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-region)
-  
+
   ;; Matching parentheses highlightning
   ;; (set-face-background 'show-paren-match (face-background 'default))
   (set-face-background 'show-paren-match "#92D4FF")
@@ -1082,14 +1085,14 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-sol-red)
   (set-face-foreground 'show-paren-mismatch "#ffffff")
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-light-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch "#6AA67D")
   (set-face-background 'isearch earl-color-sol-green)
@@ -1098,7 +1101,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'lazy-highlight "#ffffff")
   ;; (custom-set-faces '(isearch-fail ((((class color)) (:background "#8B0000")))))
   ;; (setq lazy-highlight-cleanup nil)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1116,7 +1119,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-background 'fringe earl-color-background)
   (set-cursor-color earl-color-cursor)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1126,7 +1129,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-white-theme ()
   "White theme"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "#000000")
@@ -1145,11 +1148,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-background-insert "#974325")
   (setq earl-color-cursor-insert "#FF0002")
   (setq earl-color-custom01 "#466B6B")
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-region)
-  
+
   ;; Matching parentheses highlightning
   ;; (set-face-background 'show-paren-match (face-background 'default))
   (set-face-background 'show-paren-match "#92D4FF") ;; "#82C4D5", "#92D4E5", "#92D4FF"
@@ -1157,14 +1160,14 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-sol-red) ; "#F77C8D"
   (set-face-foreground 'show-paren-mismatch "#ffffff")
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-light-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch "#6AA67D") ; "#76AC85"
   (set-face-foreground 'isearch "#ffffff")
@@ -1172,7 +1175,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'lazy-highlight "#ffffff")
   ;; (custom-set-faces '(isearch-fail ((((class color)) (:background "#8B0000")))))
   ;; (setq lazy-highlight-cleanup nil)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1190,7 +1193,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-background 'fringe earl-color-background)
   (set-cursor-color earl-color-cursor)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1200,14 +1203,14 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-light-sol-theme ()
   "Light sol theme"
   (interactive)
-  
+
   ;; Default light-sol-values
   ;; earl-color-sol-base01 - emphasized content
   ;; earl-color-sol-base00 - body text
   ;; earl-color-sol-base1  - comments
   ;; earl-color-sol-base2  - background highlights
   ;; earl-color-sol-base3  - background
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text earl-color-sol-base00)
@@ -1223,35 +1226,35 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-yellow)
   (setq earl-color-important earl-color-sol-magenta)
   (setq earl-color-note earl-color-sol-blue)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-light-background)
-  
+
   ;; Matching parentheses highlightning
   (set-face-background 'show-paren-match "#92D4FF")
   (set-face-foreground 'show-paren-match "#ffffff")
   (set-face-background 'show-paren-mismatch earl-color-sol-red)
   (set-face-foreground 'show-paren-mismatch "#ffffff")
   ;; (set-face-attribute 'show-paren-match nil :box '(:line-width -1 :color "black" :style nil))
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight "#82C4D5")
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Compilation
   (set-face-foreground 'compilation-error earl-color-sol-red)
   (set-face-foreground 'compilation-info earl-color-sol-green)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-keyword)
   (set-face-attribute 'font-lock-comment-delimiter-face nil :foreground earl-color-comment)
@@ -1268,12 +1271,12 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'font-lock-warning-face nil :foreground earl-color-text)
   ;; (set-face-attribute 'font-lock-warning-face nil :weight 'medium)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-hl-line)
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1283,14 +1286,14 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-light-sol-theme-contrast ()
   "Light sol theme with stronger contrast"
   (interactive)
-  
+
   ;; Default light-sol-values
   ;; earl-color-sol-base01 - emphasized content
   ;; earl-color-sol-base00 - body text
   ;; earl-color-sol-base1  - comments
   ;; earl-color-sol-base2  - background highlights
   ;; earl-color-sol-base3  - background
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "#292929") ;; earl-color-sol-base02, earl-color-sol-base01, "#292929"
@@ -1306,11 +1309,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-blue) ;; earl-color-sol-yellow
   (setq earl-color-important earl-color-sol-red) ;; earl-color-sol-magenta
   (setq earl-color-note earl-color-sol-blue)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-light-background)
-  
+
   ;; Matching parentheses highlightning
   (set-face-background 'show-paren-match "#92D4FF")
   (set-face-foreground 'show-paren-match "#ffffff")
@@ -1318,24 +1321,24 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'show-paren-mismatch "#ffffff")
   ;; (set-face-attribute 'show-paren-match nil :box '(:line-width -1 :color "black" :style nil))
   ;; (set-face-attribute 'show-paren-mismatch nil :box '(:line-width -1 :color "black" :style nil))
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight "#82C4D5")
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Compilation
   (set-face-foreground 'compilation-error earl-color-sol-red)
   (set-face-foreground 'compilation-info earl-color-sol-green)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-keyword)
   (set-face-attribute 'font-lock-comment-delimiter-face nil :foreground earl-color-comment)
@@ -1352,12 +1355,12 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'font-lock-warning-face nil :foreground earl-color-text)
   ;; (set-face-attribute 'font-lock-warning-face nil :weight 'medium)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-background) ;; earl-color-hl-line
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1367,7 +1370,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-light-sol-theme-super-contrast ()
   "Light sol theme with stronger contrast"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "000000")
@@ -1383,11 +1386,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-yellow)
   (setq earl-color-important earl-color-sol-magenta)
   (setq earl-color-note earl-color-type)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-light-background)
-  
+
   ;; Matching parentheses highlightning
   (set-face-background 'show-paren-match "#92D4FF")
   (set-face-foreground 'show-paren-match "#ffffff")
@@ -1395,24 +1398,24 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'show-paren-mismatch "#ffffff")
   ;; (set-face-attribute 'show-paren-match nil :box '(:line-width -1 :color "black" :style nil))
   ;; (set-face-attribute 'show-paren-mismatch nil :box '(:line-width -1 :color "black" :style nil))
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight "#82C4D5")
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Compilation
   (set-face-foreground 'compilation-error earl-color-sol-red)
   (set-face-foreground 'compilation-info earl-color-sol-green)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-keyword)
   (set-face-attribute 'font-lock-comment-delimiter-face nil :foreground earl-color-comment)
@@ -1429,12 +1432,12 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'font-lock-warning-face nil :foreground earl-color-text)
   ;; (set-face-attribute 'font-lock-warning-face nil :weight 'medium)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-background) ;; earl-color-hl-line
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1444,14 +1447,14 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-dark-sol-theme ()
   "Dark sol theme"
   (interactive)
-  
+
   ;; Default dark-sol-values
   ;; earl-color-sol-base1   - emphasized content
   ;; earl-color-sol-base0   - body text
   ;; earl-color-sol-base01  - comments
   ;; earl-color-sol-base02  - background highlights
   ;; earl-color-sol-base03  - background
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text earl-color-sol-base0)
@@ -1466,30 +1469,30 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-yellow)
   (setq earl-color-important earl-color-sol-magenta)
   (setq earl-color-note earl-color-sol-green)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-sol-red)
-  
+
   ;; Matching parentheses highlightning
   (set-face-background 'show-paren-match earl-color-background)
   (set-face-foreground 'show-paren-match "#ffffff")
   (set-face-background 'show-paren-mismatch earl-color-sol-red)
   (set-face-foreground 'show-paren-mismatch "#ffffff")
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight earl-color-sol-blue)
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1502,12 +1505,12 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-attribute 'font-lock-variable-name-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-preprocessor-face nil :foreground earl-color-keyword)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-hl-line)
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1517,14 +1520,14 @@ See both toggle-frame-maximized and its following if statement."
 (defun earl-dark-sol-theme-colorful ()
   "Colorful Dark sol theme"
   (interactive)
-  
+
   ;; Default dark-sol-values
   ;; earl-color-sol-base1   - emphasized content
   ;; earl-color-sol-base0   - body text
   ;; earl-color-sol-base01  - comments
   ;; earl-color-sol-base02  - background highlights
   ;; earl-color-sol-base03  - background
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text earl-color-sol-base0)
@@ -1540,30 +1543,30 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-yellow)
   (setq earl-color-important earl-color-sol-magenta)
   (setq earl-color-note earl-color-sol-green)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-sol-red)
-  
+
   ;; Matching parentheses highlightning
   (set-face-background 'show-paren-match earl-color-background)
   (set-face-foreground 'show-paren-match "#ffffff")
   (set-face-background 'show-paren-mismatch earl-color-sol-red)
   (set-face-foreground 'show-paren-mismatch "#ffffff")
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight earl-color-sol-blue)
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1576,12 +1579,12 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-attribute 'font-lock-variable-name-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-preprocessor-face nil :foreground earl-color-keyword)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-hl-line)
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1591,7 +1594,7 @@ See both toggle-frame-maximized and its following if statement."
 (defun jblow-dark-theme ()
   "Jonathan Blow's theme"
   (interactive)
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "#C4B19C")
@@ -1611,11 +1614,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-cursor-insert "#FF0002")
   (setq earl-color-custom01 "#466B6B")
   (setq earl-color-constant "#8BF4D8")
-  
+
   ;; Line highlighting and selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-region)
-  
+
   ;; Matching parentheses highlighting
   ;; (set-face-background 'show-paren-match (face-background 'default)) ;; 'default, 'region, 'highlight
   (set-face-background 'show-paren-match earl-color-background)
@@ -1623,14 +1626,14 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-keyword)
   (set-face-foreground 'show-paren-mismatch earl-color-emphasized)
-  
+
   ;;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-keyword)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-string)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;;; isearch
   (set-face-background 'isearch earl-color-string)
   (set-face-foreground 'isearch earl-color-emphasized)
@@ -1638,7 +1641,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-foreground 'lazy-highlight earl-color-emphasized)
   ;; (custom-set-faces '(isearch-fail ((((class color)) (:background "#8B0000")))))
   ;; (setq lazy-highlight-cleanup nil)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-text)
   (set-face-attribute 'font-lock-comment-face nil :foreground earl-color-comment)
@@ -1657,7 +1660,7 @@ See both toggle-frame-maximized and its following if statement."
   (set-face-background 'fringe earl-color-background)
   (set-cursor-color earl-color-cursor)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1667,14 +1670,14 @@ See both toggle-frame-maximized and its following if statement."
 (defun 4coder-theme ()
   "Light sol theme with stronger contrast"
   (interactive)
-  
+
   ;; Default light-sol-values
   ;; earl-color-sol-base01 - emphasized content
   ;; earl-color-sol-base00 - body text
   ;; earl-color-sol-base1  - comments
   ;; earl-color-sol-base2  - background highlights
   ;; earl-color-sol-base3  - background
-  
+
   ;; Color variables
   ;; -------------------------------
   (setq earl-color-text "#E4E3E4")
@@ -1690,11 +1693,11 @@ See both toggle-frame-maximized and its following if statement."
   (setq earl-color-study earl-color-sol-blue)
   (setq earl-color-important earl-color-sol-red)
   (setq earl-color-note earl-color-sol-blue)
-  
+
   ;; Line highlighting, selection highlighting
   (set-face-background 'hl-line earl-color-hl-line)
   (set-face-background 'region earl-color-light-background)
-  
+
   ;; Matching parentheses highlighting
   ;; (set-face-background 'show-paren-match (face-background 'default)) ;; 'default, 'region, 'highlight
   (set-face-background 'show-paren-match earl-color-comment)
@@ -1702,24 +1705,24 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'show-paren-match nil :weight 'extra-bold)
   (set-face-background 'show-paren-mismatch earl-color-sol-red)
   (set-face-foreground 'show-paren-mismatch earl-color-text)
-  
+
   ;; IDO-color-configuration (affects mainly the MINIBUFFER)
   (set-face-attribute 'ido-subdir nil :foreground earl-color-text)
   (set-face-attribute 'ido-first-match nil :foreground earl-color-sol-blue)
   (set-face-attribute 'ido-only-match nil :foreground earl-color-sol-green)
   (set-face-attribute 'ido-indicator nil :foreground earl-color-text)
   (set-face-attribute 'ido-incomplete-regexp nil :foreground earl-color-text)
-  
+
   ;; isearch
   (set-face-background 'isearch earl-color-sol-green)
   (set-face-foreground 'isearch "#ffffff")
   (set-face-background 'lazy-highlight "#82C4D5")
   (set-face-foreground 'lazy-highlight "#ffffff")
-  
+
   ;; Compilation
   (set-face-foreground 'compilation-error earl-color-sol-red)
   (set-face-foreground 'compilation-info earl-color-sol-green)
-  
+
   ;; Misc stuff
   (set-face-attribute 'font-lock-builtin-face nil :foreground earl-color-keyword)
   (set-face-attribute 'font-lock-comment-delimiter-face nil :foreground earl-color-comment)
@@ -1736,12 +1739,12 @@ See both toggle-frame-maximized and its following if statement."
   ;; (set-face-attribute 'font-lock-warning-face nil :foreground earl-color-text)
   ;; (set-face-attribute 'font-lock-warning-face nil :weight 'medium)
   (set-face-foreground 'shadow earl-color-comment)
-  
+
   (set-foreground-color earl-color-text)
   (set-background-color earl-color-background)
   (set-face-background 'fringe earl-color-background) ;; earl-color-hl-line
   (set-cursor-color earl-color-cursor)
-  
+
   (modify-face 'font-lock-fixme-face earl-color-todo nil nil t nil t nil nil)
   (modify-face 'font-lock-study-face earl-color-study nil nil t nil t nil nil)
   (modify-face 'font-lock-important-face earl-color-important nil nil t nil t nil nil)
@@ -1797,17 +1800,17 @@ See both toggle-frame-maximized and its following if statement."
 (defun post-load-stuff ()
   (interactive)
   ;; (maximize-frame)
-  
+
   ;; ;; Fullscreen
   (toggle-frame-fullscreen) ;; Makes Emacs fullscreen (F11), (toggle-frame-maximized), (maximize-frame)
-  
+
   ;;; Default Theme
   (funcall (nth earl-default-theme earl-theme-list))
-  
+
   ;;; Default Font
   ;; NOTE(earl): Pay attention to this if something weird starts happening to the frame size; see the earl-next-font function
   (earl-determine-default-font)
-  
+
   ;; Override theme stuff with proper themes
   (load-theme 'zenburn t)
   )
@@ -1935,7 +1938,7 @@ See both toggle-frame-maximized and its following if statement."
   "Make the current build."
   (interactive)
   (save-some-buffers 1)
-  
+
   (if (not
        (or
         (string= (face-background 'mode-line) (car earl-mode-line-compilation-in-progress-color))
@@ -1944,7 +1947,7 @@ See both toggle-frame-maximized and its following if statement."
         (string= (face-foreground 'mode-line) (cdr earl-mode-line-compilation-succsess-color))
         (string= (face-background 'mode-line) (car earl-mode-line-compilation-error-color))
         (string= (face-foreground 'mode-line) (cdr earl-mode-line-compilation-error-color))
-        
+
         (string= (face-background 'mode-line-inactive) (car earl-mode-line-compilation-in-progress-color))
         (string= (face-foreground 'mode-line-inactive) (cdr earl-mode-line-compilation-in-progress-color))
         (string= (face-background 'mode-line-inactive) (car earl-mode-line-compilation-succsess-color))
@@ -1954,7 +1957,7 @@ See both toggle-frame-maximized and its following if statement."
       (progn ;; Remember the mode-line-color
         (setq earl-mode-line-color (cons (face-background 'mode-line) (face-foreground 'mode-line)))
         (setq earl-mode-line-inactive-color (cons (face-background 'mode-line-inactive) (face-foreground 'mode-line-inactive)))))
-  
+
   (if (find-project-directory)
       (let ((initial-window-count (count-windows)))
         (other-window 1) (other-window 1) ;; Fixed a weird bug
@@ -2138,7 +2141,7 @@ See both toggle-frame-maximized and its following if statement."
 
 ;;**************************************************************
 ;;
-;; Find todo- and log-file 
+;; Find todo- and log-file
 ;;
 ;;**************************************************************
 
@@ -2275,29 +2278,29 @@ See both toggle-frame-maximized and its following if statement."
 (defun casey-big-fun-c-hook ()
   ;; Set my style for the current buffer
   (c-add-style "BigFun" casey-big-fun-c-style t)
-  
+
   ;; 4-space tabs
   (setq tab-width 4
         indent-tabs-mode nil)
-  
+
   ;; Additional style stuff
   (c-set-offset 'member-init-intro '++)
-  
+
   ;; No hungry backspace
   (c-toggle-auto-hungry-state -1)
-  
+
   ;; Newline indents, semi-colon doesn't
   (define-key c++-mode-map "\C-m" 'newline-and-indent)
   (setq c-hanging-semi&comma-criteria '((lambda () 'stop)))
-  
+
   ;; Handle super-tabbify (TAB completes, shift-TAB actually tabs)
   (setq dabbrev-case-replace t)
   (setq dabbrev-case-fold-search t)
   (setq dabbrev-upcase-means-case-search t)
-  
+
   ;; Abbrevation expansion
   (abbrev-mode 1)
-  
+
   ;; Headers
   (defun casey-header-format ()
     "Format the given file as a header file."
@@ -2325,7 +2328,7 @@ See both toggle-frame-maximized and its following if statement."
     (insert "_H\n")
     (insert "#endif")
     )
-  
+
   (defun casey-source-format ()
     "Format the given file as a source file."
     (interactive)
@@ -2338,14 +2341,14 @@ See both toggle-frame-maximized and its following if statement."
     (insert "   $Notice: (C) Copyright 2016 by Earl. $\n")
     (insert "   ======================================================================== */\n")
     )
-  
+
   (cond ((file-exists-p buffer-file-name) t)
         ((string-match "[.]hin" buffer-file-name) (casey-source-format))
         ((string-match "[.]cin" buffer-file-name) (casey-source-format))
         ((string-match "[.]h" buffer-file-name) (casey-header-format))
         ((string-match "[.]hpp" buffer-file-name) (casey-header-format))
         ((string-match "[.]cpp" buffer-file-name) (casey-source-format)))
-  
+
   (defun casey-find-corresponding-file ()
     "Find the file that corresponds to this one."
     (interactive)
@@ -2375,38 +2378,38 @@ See both toggle-frame-maximized and its following if statement."
     (find-file-other-window buffer-file-name)
     (casey-find-corresponding-file)
     (other-window -1))
-  
+
   ;; devenv.com error parsing
   (add-to-list 'compilation-error-regexp-alist 'casey-devenv)
   (add-to-list 'compilation-error-regexp-alist-alist '(casey-devenv
                                                        "*\\([0-9]+>\\)?\\(\\(?:[a-zA-Z]:\\)?[^:(\t\n]+\\)(\\([0-9]+\\)) : \\(?:see declaration\\|\\(?:warnin\\(g\\)\\|[a-z ]+\\) C[0-9]+:\\)"
                                                        2 3 nil (4)))
-  
+
   ;;****************************
   ;;
   ;; Commenting, Comments
   ;;
   ;;****************************
-  
+
   ;; (setq comment-start "/*") ;; "/* "
   ;; (setq comment-continue " *") ;; " * "
   ;; (setq comment-end " */")
   ;; (setq comment-style 'extra-line) ; multi-line, extra-line
-  
+
   ;;****************************
   ;;
   ;; Emacs key configurations
   ;;
   ;;****************************
-  
+
   ;; (define-key c++-mode-map [f12] 'casey-find-corresponding-file)
   ;; (define-key c++-mode-map [M-f12] 'casey-find-corresponding-file-other-window)
-  
+
   (global-set-key (kbd "C-#") 'casey-find-corresponding-file)
   (global-set-key (kbd "M-#") 'casey-find-corresponding-file-other-window)
   (global-set-key (kbd "C-M-#") 'casey-find-corresponding-file-other-window)
   ;; Not bound to any keys: recursive-edit, abort-recursive-edit (haven't used them yet)
-  
+
   ;; ;;Tab definitions, Indentation
   ;; ;;NOTE(earl): There are some tab definitions here (C++ mode handling)
   ;; (define-key c++-mode-map "\t" 'dabbrev-expand)
@@ -2414,10 +2417,10 @@ See both toggle-frame-maximized and its following if statement."
   ;; ;; (define-key c++-mode-map "\C-y" 'indent-for-tab-command)
   ;; (define-key c++-mode-map [C-tab] 'indent-region)
   ;; (define-key c++-mode-map "       " 'indent-region)
-  
+
   (local-unset-key (kbd "C-M-h"))
-  (local-unset-key (kbd "C-d"))  
-  
+  (local-unset-key (kbd "C-d"))
+
   ;; Something is overwriting this, so I set again
   (global-set-key (kbd "C-M-j") 'backward-word)
   (local-set-key (kbd "C-M-j") 'backward-word)
@@ -2427,41 +2430,41 @@ See both toggle-frame-maximized and its following if statement."
   (local-set-key (kbd "C-c C-c") 'execute-extended-command)
   (global-set-key (kbd "M-j") 'backward-words)
   (local-set-key (kbd "M-j") 'backward-words)
-  
+
   ;;****************************
   ;;
   ;; End of Emacs key configurations
   ;;
   ;;****************************
-  
+
   ;;****************************
   ;;
   ;; Evil key configurations
   ;;
   ;;****************************
-  
+
   (defun earl-newline-check-for-comment ()
     "Regular newline, but checks to see if inside a comment, if so uses a different type of newline"
     (interactive)
     (if (not (eq (nth 4 (syntax-ppss)) nil)) ;; not nil == inside comment, eq nil == outside comment
         (c-indent-new-comment-line)
       (earl-newline-and-indent)))
-  
+
   ;; Indent each new line automatically
   (define-key evil-normal-state-local-map [return] 'earl-newline-and-indent)
   (define-key evil-insert-state-local-map [return] 'earl-newline-and-indent)
-  
+
   ;;****************************
   ;;
   ;; End of Evil key configurations
   ;;
   ;;****************************
-  
+
   ;; ;; Autofill comments (fucks up regular code...)
   ;; (setq-local comment-auto-fill-only-comments t)
   ;; (setq-default fill-column 120)
   ;; (auto-fill-mode 1)
-  
+
   ;; Configure the mode line
   (setq-local mode-line-format '("%e" mode-line-front-space mode-line-mule-info mode-line-client mode-line-modified mode-line-remote mode-line-frame-identification mode-line-buffer-identification "   " mode-line-position evil-mode-line-tag
                                  (vc-mode vc-mode)
@@ -2479,31 +2482,31 @@ See both toggle-frame-maximized and its following if statement."
   ;; 4-space tabs
   (setq tab-width 4
         indent-tabs-mode nil)
-  
+
   ;;********************************
   ;;
   ;; Emacs key configuration
   ;;
   ;;********************************
-  
+
   ;; ;; Newline indents, semi-colon doesn't
   ;; (define-key text-mode-map "\C-m" 'newline-and-indent)
-  
+
   ;; ;; Prevent overriding of alt-s
   ;; ;; (define-key text-mode-map "\es" 'casey-save-buffer)
-  
+
   ;;********************************
   ;;
   ;; End of Emacs key configuration
   ;;
   ;;********************************
-  
+
   ;; Word-wrap in text mode
   (visual-line-mode)
-  
+
   ;; Keep indented word wrapped lines indented
   (adaptive-wrap-prefix-mode)
-  
+
   ;;; Line highlighting
   ;;; NOTE this get's overridden by global-hl-line-mode for some reason
   ;;;      hl-line-mode is supposed to be for the local mode and this should work
@@ -2720,7 +2723,7 @@ the current position of point, then move it to the beginning of the line."
 (defun append-as-kill ()
   "Performs copy-region-as-kill as an append."
   (interactive)
-  (append-next-kill) 
+  (append-next-kill)
   (copy-region-as-kill (mark) (point))
   )
 
@@ -2771,7 +2774,7 @@ the current position of point, then move it to the beginning of the line."
   (interactive)
   (if (earl-current-line-empty)
       (progn
-        (previous-line) 
+        (previous-line)
         (if (earl-current-line-empty)
             (progn (cl-loop do (previous-line) while (looking-at "[[:space:]]*$")) (goto-char (match-beginning 0)))
           (earl-goto-previous-blank-line)))
@@ -2784,7 +2787,7 @@ the current position of point, then move it to the beginning of the line."
   (interactive)
   (if (earl-current-line-empty)
       (progn
-        (next-line) 
+        (next-line)
         (if (earl-current-line-empty)
             (progn (cl-loop do (next-line) while (looking-at "[[:space:]]*$")) (goto-char (match-beginning 0)))
           (earl-goto-next-blank-line)))
@@ -2793,7 +2796,7 @@ the current position of point, then move it to the beginning of the line."
 (defun append-as-kill ()
   "Performs copy-region-as-kill as an append."
   (interactive)
-  (append-next-kill) 
+  (append-next-kill)
   (copy-region-as-kill (mark) (point))
   )
 
@@ -2932,18 +2935,18 @@ the current position of point, then move it to the beginning of the line."
   "My own newline and indent"
   (interactive)
   (newline-and-indent)
-  
+
   ;; Version 1
   ;; (let ((pt (point)))
   ;;   (previous-line)
   ;;   (indent-for-tab-command)
   ;;   (goto-char pt))
-  
+
   ;; Version 2
   (previous-line)
   (indent-for-tab-command)
   (next-line)
-  
+
   (back-to-indentation))
 
 ;;-------------------------------------------------------------------------------------------------------------
@@ -3083,7 +3086,7 @@ killed."
 
 (defun earl-copy-expression (&optional arg)
   "Copy the current paren-expression marked by the pointer"
-  (interactive "^p")  
+  (interactive "^p")
   (let ((pt (point))
         (tmp))
     (forward-or-backward-sexp arg)
@@ -3504,7 +3507,7 @@ non-nil."
                 (unwind-protect
                     (progn
                       (c-progress-init start end 'c-indent-region)
-                      
+
                       (while (and (bolp) ;; One line each time round the loop.
                                   (not (eobp))
                                   (< (point) endmark))
@@ -3515,7 +3518,7 @@ non-nil."
                           (c-save-buffer-state nil
                             (setq syntax (c-guess-basic-syntax)))
                           (c-indent-line syntax t t))
-                        
+
                         (if ml-macro-start
                             ;; End of current multi-line macro?
                             (when (and c-auto-align-backslashes
@@ -3527,9 +3530,9 @@ non-nil."
                           (if (and (assq 'cpp-macro syntax)
                                    (eq (char-before (c-point 'eol)) ?\\))
                               (setq ml-macro-start (point))))
-                        
+
                         (forward-line))
-                      
+
                       (if (and ml-macro-start c-auto-align-backslashes)
                           (c-backslash-region ml-macro-start (c-point 'bopl) nil t)))
                   (set-marker endmark nil)
@@ -3765,7 +3768,7 @@ is called as a function to find the defun's end."
                        (backward-sexp)
                      (forward-sexp))
                    (point))))
-            
+
             (dabbrev--reset-global-variables)
             (while (setq expansion
                          (dabbrev--find-expansion dabbrev-string
@@ -3783,11 +3786,11 @@ is called as a function to find the defun's end."
               (if isearch-forward
                   (append (reverse expansions-after) expansions-before)
                 (append (reverse expansions-before) expansions-after)))))
-    
+
     (when (not isearch-dabbrev/expansions-list)
       (error "No dynamic expansion for \"%s\" found in this-buffer"
              isearch-string))
-    
+
     (setq istring (nth isearch-dabbrev/expansions-list-idx
                        isearch-dabbrev/expansions-list))
     (if (and isearch-case-fold-search
@@ -3795,7 +3798,7 @@ is called as a function to find the defun's end."
         (setq istring (downcase istring)))
     (if isearch-regexp (setq istring (regexp-quote istring)))
     (setq isearch-yank-flag t)
-    
+
     (setq isearch-string istring
           isearch-message (mapconcat 'isearch-text-char-description istring ""))
     (isearch-search-and-update)))
@@ -3834,11 +3837,11 @@ is called as a function to find the defun's end."
 (defun earl-emacs-lisp-mode-hook ()
   (setq tab-width 2
         indent-tabs-mode nil)
-  
+
   ;; Make Enter indent for you
   (define-key evil-normal-state-local-map [return] 'earl-newline-and-indent)
   (define-key evil-insert-state-local-map [return] 'earl-newline-and-indent)
-  
+
   ;; Configure mode line
   (setq-local mode-line-format '("%e" mode-line-front-space mode-line-mule-info mode-line-client mode-line-modified mode-line-remote mode-line-frame-identification mode-line-buffer-identification "   " mode-line-position evil-mode-line-tag
                                  (vc-mode vc-mode)
@@ -3855,7 +3858,7 @@ is called as a function to find the defun's end."
 (defun earl-latex-mode-hook ()
   (setq tab-width 4
         indent-tabs-mode nil)
-  
+
   (define-key evil-insert-state-local-map "\"" 'self-insert-command)
   (setq earl-close-compile-buffer-automatically t)
   (setq earl-close-compile-buffer-automatically-ignore-errors t)
@@ -4212,7 +4215,7 @@ is called as a function to find the defun's end."
 (defun earl-build-tags-file-for-cl-compiler (tags-file-directory)
   "Builds the tags file for the cl compiler"
   (interactive)
-  
+
   ;; First shell command, lists all dependencies
   (earl-start-process-shell-command
    'emacs-earl-determine-dependencies-process 'emacs-earl-determine-dependencies-process-name 'emacs-earl-determine-dependencies-buffer-name
@@ -4222,7 +4225,7 @@ is called as a function to find the defun's end."
    'nil 'nil 'emacs-earl-determine-dependencies-timer
    '(lambda (buffer-name process-name &optional directory-name) (interactive)
       (with-current-buffer buffer-name
-        
+
         ;; Check if paths in earl-ctags-source-files are relative, if so convert to absolute
         ;; NOTE: For the moment only supports earl-ctags-source-files containing one file
         ;; Tips:
@@ -4230,11 +4233,11 @@ is called as a function to find the defun's end."
         ;; (expand-file-name "relative/path" (file-name-directory load-file-name))
         (if (not (file-name-absolute-p earl-ctags-source-files))
             (setq earl-ctags-source-files (file-truename earl-ctags-source-files)))
-        
+
         ;; Push earl-ctags-source-files on top of buffer-name
         (goto-char (point-min)) (insert (concat earl-ctags-source-files "\n"))
         (if directory-name (if (not (string= default-directory directory-name)) (cd directory-name)))
-        
+
         ;; Checks to see if process completed successfully
         ;; If so refactors the output and then starts the ctags-process
         (goto-char (point-min))
@@ -4242,7 +4245,7 @@ is called as a function to find the defun's end."
             (progn
               (goto-char (point-min)) (earl-refactor-cl-dependencies-for-ctags)
               (goto-char (point-min)) (search-forward (concat (concat "Process " process-name) " finished") nil t) (previous-line)
-              
+
               ;; Second shell command, creates the tags-file
               (earl-start-process-shell-command
                'emacs-earl-ctags-process 'emacs-earl-ctags-process-name 'emacs-earl-ctags-buffer-name
@@ -4288,20 +4291,20 @@ is called as a function to find the defun's end."
 (defun earl-refactor-gcc-gpp-dependencies-for-ctags (process-name)
   "Reworks the output from gcc/g++ -M so ctags will understand it"
   (interactive)
-  
+
   ;; Remove initial clutter
   (search-forward ": " (point-max) t)
   (delete-region (point-min) (point))
-  
+
   ;; Figure out if we are on Windows or Unix
   (if (looking-at-p earl-windows-file-name-absolute) ;; Windows
       (progn
-        
+
         ;; Process first line
         (end-of-line) (backward-delete-char-untabify 2) (forward-char 1) ;; Starting on the first char of a new line
         (while (eq (eobp) nil)
           (if (looking-at (concat " " earl-linux-file-name-absolute))
-              
+
               ;; TODO(earl): If looking at Linux-path, convert to Windows-path
               ;;             At the moment not supporting gcc/g++ libraries
               ;;             Now deletes every line
@@ -4323,7 +4326,7 @@ is called as a function to find the defun's end."
               ;;                                          posix, size))
               ;; perror ("cygwin_conv_path");
               ;; }
-              
+
               (let ((beginning (point)))
                 (if (search-forward-regexp earl-linux-file-name-absolute (point-at-eol) t)
                     (if (looking-at " [\\]$")
@@ -4335,13 +4338,13 @@ is called as a function to find the defun's end."
                            (if (looking-at " [\\]$")
                                (progn (delete-char 2) (forward-char 1))
                              (insert "\n"))))
-              
+
               ;; If not looking at windows file, delete the rest of the buffer
               (delete-region (point) (point-max))))))
-    
+
     (if (looking-at-p earl-linux-file-name-absolute) ;; Linux
         (progn
-          
+
           ;; Process first line
           (end-of-line) (backward-delete-char-untabify 2) (forward-char 1) ;; Starting on the first char of a new line
           (while (eq (eobp) nil)
@@ -4351,7 +4354,7 @@ is called as a function to find the defun's end."
                            (if (looking-at " [\\]$")
                                (progn (delete-char 2) (forward-char 1))
                              (insert "\n"))))
-              
+
               ;; If not looking at linux file, delete the rest of the buffer
               (delete-region (point) (point-max)))))
       (earl-print-buffer-to-messages "Error refactoring the dependencies for the ctags program (check messages)"))))
@@ -4380,7 +4383,7 @@ is called as a function to find the defun's end."
 (defun earl-build-tags-file-for-gcc-gpp-compiler (tags-file-directory)
   "Builds the tags file for the gcc and g++ compiler"
   (interactive)
-  
+
   ;; First shell command, lists all dependencies
   (earl-start-process-shell-command
    'emacs-earl-determine-dependencies-process 'emacs-earl-determine-dependencies-process-name 'emacs-earl-determine-dependencies-buffer-name
@@ -4390,10 +4393,10 @@ is called as a function to find the defun's end."
    'nil 'nil 'emacs-earl-determine-dependencies-timer
    '(lambda (buffer-name process-name &optional directory-name) (interactive)
       (with-current-buffer buffer-name
-        
+
         ;; If compiler was running in tmp working directory, then now is the time to change back
         (if directory-name (if (not (string= default-directory directory-name)) (cd directory-name)))
-        
+
         ;; Check that the process finished successfully.
         ;; If so refactor output and create a new process to generate the tags-file
         ;; Pipe the refactored output to the CTags process
@@ -4402,7 +4405,7 @@ is called as a function to find the defun's end."
             (progn
               (goto-char (point-min))
               (earl-refactor-gcc-gpp-dependencies-for-ctags process-name)
-              
+
               ;; Second shell command, creates the tags-file
               (earl-start-process-shell-command
                'emacs-earl-ctags-process 'emacs-earl-ctags-process-name 'emacs-earl-ctags-buffer-name
@@ -4423,7 +4426,7 @@ is called as a function to find the defun's end."
     (while (< i 8)
       (if (file-exists-p casey-makescript)
           (progn
-            
+
             ;; Check to see if the file is allready open, if not open-parse-close
             ;; Uses special function to check for several buffers of same name and handle that issue
             (let ((build-buffer (earl-check-if-file-open-in-buffer default-directory casey-makescript)))
@@ -4437,8 +4440,8 @@ is called as a function to find the defun's end."
                   (earl-parse-build-file)
                   (setq build-buffer (earl-check-if-file-open-in-buffer default-directory casey-makescript))
                   (kill-buffer build-buffer))))
-            
-            ;; NOTE(earl): 
+
+            ;; NOTE(earl):
             ;; The source files might be relative paths which means the compiler must be run from a
             ;; "working directory" for listing dependencies. After the listing ctags will generate
             ;; a tags file, but we do not want the tags file to be located in the working directory.
@@ -4450,7 +4453,7 @@ is called as a function to find the defun's end."
             ;; many of these functions.
             ;; earl-start-process-shell-command is allready packed with params as it is...
             ;; Meditate on this, I will.
-            
+
             ;; Creating a list of dependencies using the compiler and creating a tags-file using ctags are two separate
             ;; operations that might want to happen in different folders. The following code stores the current directory
             ;; where we found our casey-makescript in the variable casey-makescript-directory. Then we check to see the value of
@@ -4465,12 +4468,12 @@ is called as a function to find the defun's end."
             ;; If so the compiler needs a working directory from where to make sense of the relative-paths,
             ;; but at the same time we don't want to place our tags-file in the working directory...
             ;; Or do we? Lots of tags files on Dropbox? Gonna take a lot of space...
-            
+
             ;; IMPORTANT(earl): Maybe we do want to store our tag-files in the working directory, so this entire
             ;;                  passing along directory might not be necessary. After a lot of projects
             ;;                  storing their tags file alongside their build files (Dropbox), Dropbox might
             ;;                  get short on disk-space...
-            
+
             (let ((casey-makescript-directory default-directory))
               (if earl-ctags-working-directory ;; not equal nil
                   (progn
@@ -4677,7 +4680,7 @@ is called as a function to find the defun's end."
 
 ;; The global TODO list
 ;; (setq org-agenda-files (list "~/org/work.org"
-;;                              "~/org/school.org" 
+;;                              "~/org/school.org"
 ;;                              "~/org/home.org"))
 ;; Press C-c a t to enter the global todo list. Org-mode will scan the files in org-agenda-files
 ;; and present a listing of all the open TODO items:
@@ -4766,11 +4769,11 @@ is called as a function to find the defun's end."
 (defun earl-python-mode-hook ()
   (setq tab-width 4
         indent-tabs-mode nil)
-  
+
   (setq earl-close-compile-buffer-automatically nil)
   (setq earl-build-tags-file-after-successful-compilation nil)
   ;; (define-key evil-normal-state-local-map "*" 'earl-auto-indent-around-point)
-  
+
   (define-key evil-insert-state-map "   " 'dabbrev-expand) ;; anaconda-mode-complete
   (define-key evil-insert-state-map "\t"    'dabbrev-expand) ;; anaconda-mode-complete
   (define-key evil-normal-state-map "F"     'anaconda-mode-find-definitions)
@@ -5018,12 +5021,12 @@ is called as a function to find the defun's end."
   (define-key evil-normal-state-local-map "J" 'backward-word)
   (define-key evil-normal-state-local-map "l" 'forward-char)
   (define-key evil-normal-state-local-map "L" 'forward-word)
-  
+
   (local-set-key (kbd "<S-up>") 'previous-blank-line)
   (local-set-key (kbd "<S-left>") 'backward-word)
   (local-set-key (kbd "<S-down>") 'next-blank-line)
   (local-set-key (kbd "<S-right>") 'forward-word)
-  
+
   (define-key evil-normal-state-local-map "o" 'end-of-line) ;; end-or-middle-of-line
   (define-key evil-normal-state-local-map "u" 'beginning-of-indentation-or-line)
   (define-key evil-normal-state-local-map "'" 'forward-or-backward-sexp) ;; Go to the matching parenthesis character if one is adjacent to point.
@@ -5034,7 +5037,7 @@ is called as a function to find the defun's end."
   (define-key evil-normal-state-local-map "(" 'backward-up-list)
   (define-key evil-normal-state-local-map "<" (lambda () (interactive) (goto-char (point-min)))) ;; beginning-of-buffer
   (define-key evil-normal-state-local-map ">" (lambda () (interactive) (goto-char (point-max)))) ;; end-of-buffer
-  
+
   (define-key evil-normal-state-local-map "a" 'other-window)
   (define-key evil-normal-state-local-map "Z" 'kill-this-buffer)
   )
@@ -5165,7 +5168,7 @@ time is displayed."
 ;; (add-to-list 'package-archives '("melpa" . "http://melpa.org/packages/") t)
 ;; ;; (package-initialize)
 
-;; (setq package-selected-packages 
+;; (setq package-selected-packages
 ;;       '(dart-mode lsp-mode lsp-dart lsp-treemacs flycheck company
 ;;                   ;; Optional packages
 ;;                   lsp-ui company hover))
@@ -5190,7 +5193,7 @@ time is displayed."
 
 ;;************************************************
 ;;
-;; Functions and variables 
+;; Functions and variables
 ;;
 ;;************************************************
 
@@ -5241,7 +5244,7 @@ time is displayed."
 ;; Since these are motion commands, Evil places its key bindings for these in evil-motion-state-map.
 ;; However, these commands are fairly worthless to a seasoned Vim user, since they do the same thing as j and l commands.
 ;; Thus it is useful to remove them from evil-motion-state-map so as when modes define them,
-;; RET and SPC bindings are available directly. 
+;; RET and SPC bindings are available directly.
 
 ;; (defun my-move-key (keymap-from keymap-to key)
 ;;   "Moves key binding from one keymap to another, deleting from the old location. "
@@ -5564,13 +5567,13 @@ then it takes a second \\[keyboard-quit] to abort the minibuffer."
    This is annoying when user wants to supply input.
 
    This redefining of xref--find-definitions solves that annoyance"
-  
+
   ;; NOTE(earl):
   ;;             As far as I can tell xref--show-defs
   ;;             returns nil when a single match is found
   ;;             returns not nil when multiple matches are found
   ;;             signals error when no match is found
-  
+
   (condition-case nil                                       ;; Catch ALL (I think)
       (xref--show-defs
        (xref--create-fetcher id 'definitions id)            ;; Try to Execute
@@ -5596,19 +5599,19 @@ then it takes a second \\[keyboard-quit] to abort the minibuffer."
 
 (defun earl-xref-goto-xref ()
   (interactive)
-  
+
   (other-window 1)
   (let ((previous-point-a (point))
         (previous-buffer-a (current-buffer)))
     (other-window 1)
-    
+
     (switch-to-buffer nil)
     (let ((previous-point-b (point))
           (previous-buffer-b (current-buffer)))
       (switch-to-buffer nil)
-      
+
       (xref-goto-xref t)
-      
+
       (if earl-xref-other-window
           (if (eq (count-windows) 1)
               (let ((result-point (point))
@@ -5636,7 +5639,7 @@ then it takes a second \\[keyboard-quit] to abort the minibuffer."
 ;;                                         (let ((current-prefix-arg '-))            ;; emulate C-u -
 ;;                                           (call-interactively 'find-tag))))       ;; Find previous tag
 
-;; find-tag-regexp, tags-search, 
+;; find-tag-regexp, tags-search,
 ;; find next tag regexp (lambda () (interactive) (let ((current-prefix-arg 4)) (call-interactively 'find-tag-regexp)))
 ;; tags-loop-continue – resume ‘tags-search’ or ‘tags-query-replace’ starting at point in a source file
 ;; tags-apropos – list all tags in a tags file that match a regexp
@@ -5999,7 +6002,7 @@ then it takes a second \\[keyboard-quit] to abort the minibuffer."
 ;;; Reload buffer
 (global-set-key (kbd "C-c r") 'revert-buffer)
 (global-set-key (kbd "C-z") 'find-alternate-file)
-;;You can also use "C-x C-v RET". 
+;;You can also use "C-x C-v RET".
 ;;This will prompt you to find an alternate file, and as a default,
 ;;suggests you the current file (ie reload file)
 
