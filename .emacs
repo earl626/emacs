@@ -3169,7 +3169,7 @@ is called as a function to find the defun's end."
 (defun earl-start-simple-tag-file-process ()
   (earl-start-process-shell-command
    'earl-update-simple-tag-file-process 'earl-update-simple-tag-file-process-name 'earl-update-simple-tag-file-buffer-name
-   (lambda () (interactive) "ctags -e -R * --c++-kinds=+p --fields=+iaS --extras=+q *.cpp *.hpp *.c *.h")
+   (lambda () (interactive) "ctags -e -R --c++-kinds=+p --fields=+iaS --extras=+q .")
    nil nil 'earl-update-simple-tag-file-timer
    'earl-handle-ctags-output))
 
